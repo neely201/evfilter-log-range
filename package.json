@@ -1,0 +1,19 @@
+{
+  "name": "evfilter-log-range",
+  "version": "0.1.0",
+  "description": "Build eth_getLogs filters from block windows and topic lists.",
+  "type": "module",
+  "author": "Sander Bakker",
+  "license": "MIT",
+  "bin": {
+    "evfilter": "src/cli.ts"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/filter.ts src/jsonl.ts src/cli.ts tests/filter.test.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "start": "node --experimental-strip-types src/cli.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
