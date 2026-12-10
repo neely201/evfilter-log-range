@@ -53,3 +53,11 @@ test("processes jsonl requests", () => {
   assert.equal(lines.length, 3);
   assert.match(lines[0], /"fromBlock":"0x/);
 });
+
+test("skips blank jsonl lines", () => {
+  const output = processJsonl(
+    '\n{"range":"7-8","topics":["0xDD"]}\n\n',
+  );
+  assert.equal(output.split("\n").length, 1);
+  assert.match(output, /"fromBlock":"0x7"/);
+});
